@@ -36,6 +36,12 @@ if(!calm){
   addEventListener('scroll',()=>t||(t=requestAnimationFrame(run)),{passive:true});addEventListener('resize',run);run();
 }
 
+const ua=navigator.userAgent,droid=/Android/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const setMapLink=(a,li,dir)=>{const ll=li.dataset.ll,label=encodeURIComponent('Gottstein Corporation, '+li.querySelector('b').textContent);
+  a.href=droid?`geo:0,0?q=${ll}(${label})`:ios?`https://maps.apple.com/?${dir?'daddr':'ll'}=${ll}&q=${label}`
+        :dir?`https://www.google.com/maps/dir/?api=1&destination=${ll}`:`https://www.google.com/maps/search/?api=1&query=${ll}`;
+  if(droid||ios)a.removeAttribute('target')};
+
 // Maps: static map images cross-fade per office. "Interactive map" swaps in the live Google map for the office on screen.
 document.querySelectorAll('.where').forEach(w=>{
   const map=w.querySelector('.map'),offices=[...w.querySelectorAll('.office')];
@@ -53,26 +59,16 @@ document.querySelectorAll('.where').forEach(w=>{
     const go=()=>{if(cur===li)map.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i===img))};
     img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true});
     if(frame)live();
-    if(!sheet.hidden&&mode==='open')fill();
+    setMapLink(ob,li,false);
   };
   map.querySelector('.live').addEventListener('click',live);
-  // Open in maps / Directions: one chooser with exact coordinates for Google, Apple, Waze, or (Android) the phone's default maps app.
-  // From the map it opens the place; from a card's Directions link it starts driving directions and sits under that card.
-  const sheet=w.querySelector('.openin'),ob=map.querySelector('.openin-b');let mode='open',from=null;
-  const fill=()=>{const ll=cur.dataset.ll,name=cur.querySelector('b').textContent,label=encodeURIComponent('Gottstein Corporation, '+name),go=mode==='dir';
-    const u=go?{google:`https://www.google.com/maps/dir/?api=1&destination=${ll}`,apple:`https://maps.apple.com/?daddr=${ll}&q=${label}`,waze:`https://waze.com/ul?ll=${ll}&navigate=yes`,geo:`geo:${ll}?q=${ll}(${label})`}
-              :{google:`https://www.google.com/maps/search/?api=1&query=${ll}`,apple:`https://maps.apple.com/?ll=${ll}&q=${label}`,waze:`https://waze.com/ul?ll=${ll}`,geo:`geo:${ll}?q=${ll}(${label})`};
-    sheet.querySelectorAll('a').forEach(a=>a.href=u[a.dataset.p]);sheet.querySelector('b').textContent=name;sheet.querySelector('.verb').textContent=go?'Directions to':'Open';
-    sheet.querySelector('[data-p="geo"]').hidden=!/Android/i.test(navigator.userAgent)};
-  const toggle=(o,m='open',btn=ob)=>{
-    if(from)from.setAttribute('aria-expanded',false);sheet.hidden=!o;
-    if(o){mode=m;from=btn;btn.setAttribute('aria-expanded',true);(m==='dir'?cur:map).append(sheet);sheet.classList.toggle('at-card',m==='dir');fill();sheet.querySelector('a').focus({preventScroll:true})}};
-  ob.addEventListener('click',e=>{e.stopPropagation();toggle(sheet.hidden||mode!=='open')});
-  map.querySelectorAll('img').forEach(i=>i.addEventListener('click',e=>{e.stopPropagation();toggle(true)}));
-  offices.forEach(li=>{const d=li.querySelector('.dir');d.setAttribute('aria-expanded',false);d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
-    const again=!sheet.hidden&&from===d;show(li);toggle(!again,'dir',d)})});
-  document.addEventListener('click',e=>{if(!sheet.hidden&&!sheet.contains(e.target))toggle(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){const b=from;toggle(false);b.focus()}});
+  // Open in maps / Directions hand off to the phone's own map app (a web page can't see which apps are installed; the OS can):
+  // Android: a geo: link opens the default map app, or the system "Open with" chooser when several apps are installed and none is default.
+  // iPhone: Apple Maps (iOS has no chooser for web links). Desktop: Google Maps in a new tab.
+  const ob=map.querySelector('.openin-b');
+  offices.forEach(li=>setMapLink(li.querySelector('.dir'),li,true));
+  setMapLink(ob,cur,false);
+  map.querySelectorAll('img').forEach(i=>i.addEventListener('click',()=>ob.click()));
   offices.forEach(li=>{
     li.addEventListener('mouseenter',()=>{clearTimeout(timer);timer=setTimeout(()=>show(li),120)});
     li.addEventListener('mouseleave',()=>clearTimeout(timer));

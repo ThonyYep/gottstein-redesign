@@ -103,7 +103,7 @@ def where(big=False):
     """Office list + Google map. Hover, focus or tap an office: the map fades to it."""
     items = ""
     for i, r, c, a, q, p in OFFICES:
-        d = "https://www.google.com/maps/dir/?api=1&destination=" + quote(q)
+        d = "https://www.google.com/maps/dir/?api=1&amp;destination=" + LL[i]
         items += (f'<li class="office{" hq on" if i == "hazle" else ""}" id="{i}" data-q="{q}" data-ll="{LL[i]}">'
                   f'<button type="button" class="pick"><i class="pin">{PIN}</i><span class="mono">{r}</span><b>{c}</b><span class="addr">{"<br>".join(a)}</span></button>'
                   f'<div class="acts"><a href="{tel(p)}">{CALL}{p}</a><a class="dir" href="{d}" target="_blank" rel="noopener">{NAV}Directions ↗</a></div></li>\n')
@@ -112,10 +112,10 @@ def where(big=False):
     for k, (i, r, c, a, q, p) in enumerate(OFFICES):
         ss = f'srcset="img/map-{i}.webp 640w, img/map-{i}-lg.webp 1200w"'
         imgs += (f'<img class="on" {ss} src="img/map-{i}.webp"' if k == 0 else f'<img data-{ss}') + f' sizes="(max-width:960px) 100vw, 900px" alt="Map: {c}" data-id="{i}" loading="lazy">'
-    hq = LL[OFFICES[0][0]]  # chooser links start on HQ; site.js swaps them per office
+    hq = LL[OFFICES[0][0]]  # map button starts on HQ; site.js swaps it per office and per phone type
     return (f'<div class="where{" big" if big else ""}">\n'
-            f'  <div class="map">{imgs}<i class="mpin">{PIN}</i><small class="osm">© OpenStreetMap</small><div class="mbtns"><button class="openin-b" type="button" aria-expanded="false" aria-controls="openin-{"b" if big else "s"}">{PIN}Open in maps</button><button class="live" type="button">{NAV}Live map</button></div>'
-            f'<div class="openin" id="openin-{"b" if big else "s"}" hidden><p class="mono"><span class="verb">Open</span> <b></b> in</p><a data-p="google" href="https://www.google.com/maps/search/?api=1&amp;query={hq}" target="_blank" rel="noopener">Google Maps ↗</a><a data-p="apple" href="https://maps.apple.com/?ll={hq}&amp;q={quote("Gottstein Corporation, " + OFFICES[0][2])}" target="_blank" rel="noopener">Apple Maps ↗</a><a data-p="waze" href="https://waze.com/ul?ll={hq}&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a><a data-p="geo" href="geo:{hq}" hidden>Default maps app ↗</a></div></div>\n'
+            f'  <div class="map">{imgs}<i class="mpin">{PIN}</i><small class="osm">© OpenStreetMap</small><div class="mbtns"><a class="openin-b" href="https://www.google.com/maps/search/?api=1&amp;query={hq}" target="_blank" rel="noopener">{PIN}Open in maps</a><button class="live" type="button">{NAV}Live map</button></div>'
+            f'</div>\n'
             f'  <ul class="offices">\n{items}  </ul>\n</div>')
 
 if __name__ == "__main__":
