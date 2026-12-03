@@ -15,7 +15,7 @@ SERVICES = [
     ("relocation", "Plant relocation", "One machine or a whole factory."),
     ("gbgs", "Building & Ground Services", "One vendor for all your sites."),
 ]
-SVC_IMG = {'contracting': 'build-3.jpg', 'engineering': 'equip-1.jpg', 'conveyors': 'conveyor-7.jpg', 'millwrighting': 'conveyor-6.jpg', 'piping': 'piping-5.jpg', 'fabrication': 'fab-11.jpg', 'maintenance': 'maintenance.jpg', 'relocation': 'conveyor-2.jpg', 'gbgs': 'hvac.jpg'}  # same photos as services.html
+SVC_IMG = {'contracting': 'build-3.webp', 'engineering': 'equip-1.webp', 'conveyors': 'conveyor-7.webp', 'millwrighting': 'conveyor-6.webp', 'piping': 'piping-5.webp', 'fabrication': 'fab-11.webp', 'maintenance': 'maintenance.webp', 'relocation': 'conveyor-2.webp', 'gbgs': 'hvac.webp'}  # same photos as services.html
 INDUSTRIES = ["Bakery", "Snack", "Beverage", "Dairy", "Meat", "Poultry", "Fruit", "Packaging", "Textiles"]
 # id, region, city, address lines, map query, phone
 OFFICES = [
@@ -37,22 +37,22 @@ def header(cur):
                 f'<button class="mm-b" type="button" aria-expanded="false" aria-label="{label} menu">{CHEV}</button>\n'
                 f'        <div class="panel"><div class="wrap pg">{body}</div></div>\n      </div>\n')
     svc = "".join(f'<li><a href="services.html#{i}" data-sw="{i}"><span class="n">{k+1:02d}</span><b>{esc(n)}</b><small>{d}</small></a></li>' for k, (i, n, d) in enumerate(SERVICES))
-    pics = "".join(f'<img src="img/{SVC_IMG[i]}" alt="" loading="lazy" data-sw="{i}">' for i, n, d in SERVICES)
+    pics = "".join(f'<img data-src="img/{SVC_IMG[i]}" alt="" loading="lazy" data-sw="{i}">' for i, n, d in SERVICES)
     svc = (f'<div><p class="plabel mono">Services</p><ul class="plist c3">{svc}</ul></div>'
-           f'<a class="pcard sw" data-suf=" · Service" href="tel:+15704547162"><img class="on" src="img/fab-11.jpg" alt="" loading="lazy">{pics}<span class="mono">24/7 emergency repair</span><b>Line down? Call 570-454-7162</b></a>')
+           f'<a class="pcard sw" data-suf=" · Service" href="tel:+15704547162"><img class="on" data-src="img/fab-11.webp" alt="" loading="lazy">{pics}<span class="mono">24/7 emergency repair</span><b>Line down? Call 570-454-7162</b></a>')
     ind = "".join(f'<li><a href="index.html#industries" data-sw="{n}" data-lab="Industry we serve"><b>{n}</b></a></li>' for n in INDUSTRIES)
     icons = "".join(f'<i data-sw="{n}">{IND[n]}</i>' for n in INDUSTRIES)
     icons += "".join(f'<i data-sw="{k}">{v}</i>' for k, v in PROJ.items())
     ind = (f'<div><p class="plabel mono">Industries we serve</p><ul class="plist c3 tight">{ind}</ul>'
            '<p class="plabel mono" style="margin-top:22px">Selected work</p><ul class="plist c3"><li><a href="index.html#industries" data-sw="p-bread" data-lab="Selected work"><b>High-speed bread baking line</b><small>Inside a running bakery</small></a></li><li><a href="index.html#industries" data-sw="p-water" data-lab="Selected work"><b>Wastewater treatment facility</b><small>For a food processing plant</small></a></li><li><a href="index.html#industries" data-sw="p-pack" data-lab="Selected work"><b>Packaging line integration</b><small>For a foodservice supplier</small></a></li></ul></div>'
-           f'<a class="pcard sw" href="index.html#industries"><img class="on" src="img/conveyor-8.jpg" alt="" loading="lazy"><span class="ipanel">{icons}</span><span class="mono">Food &amp; beverage</span><b>Specialists in food plants</b></a>')
+           f'<a class="pcard sw" href="index.html#industries"><img class="on" data-src="img/conveyor-8.webp" alt="" loading="lazy"><span class="ipanel">{icons}</span><span class="mono">Food &amp; beverage</span><b>Specialists in food plants</b></a>')
     loc = "".join(f'<li><a href="locations.html#{i}" data-sw="{i}"><span class="n">{r}</span><b>{c}</b><small>{p}</small></a></li>' for i, r, c, a, q, p in OFFICES)
-    maps = "".join(f'<img src="img/map-{i}.webp" alt="" loading="lazy" data-sw="{i}">' for i, *_ in OFFICES)
+    maps = "".join(f'<img data-src="img/map-{i}.webp" alt="" loading="lazy" data-sw="{i}">' for i, *_ in OFFICES)
     loc = (f'<div><p class="plabel mono">Five regions, six offices</p><ul class="plist c3">{loc}</ul></div>'
-           f'<a class="pcard map sw" href="locations.html"><img class="on" src="img/map.png" alt="" loading="lazy">{maps}<i class="cpin">{PIN}</i><small class="osm">© OpenStreetMap</small><span class="mono">USA · Canada · Mexico</span><b>See all locations on the map</b></a>')
+           f'<a class="pcard map sw" href="locations.html"><img class="on" data-src="img/map.webp" alt="" loading="lazy">{maps}<i class="cpin">{PIN}</i><small class="osm">© OpenStreetMap</small><span class="mono">USA · Canada · Mexico</span><b>See all locations on the map</b></a>')
     cur_attr = lambda k: ' aria-current="page"' if cur == k else ""
     return ('<header class="top">\n  <div class="wrap">\n'
-            '    <a class="brand" href="index.html" aria-label="Gottstein Corporation home"><img src="img/logo.jpg" alt="" width="54" height="54"><span>Gottstein<small>Corporation · Est. 1984</small></span></a>\n'
+            '    <a class="brand" href="index.html" aria-label="Gottstein Corporation home"><img src="img/logo.webp" alt="" width="54" height="54" fetchpriority="high"><span>Gottstein<small>Corporation · Est. 1984</small></span></a>\n'
             '    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>\n'
             '    <nav class="links" id="nav" aria-label="Main">\n'
             + mm("services", "services.html", "Services", svc)
@@ -74,16 +74,16 @@ FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 
 def footer():
     svc = "".join(f'<li><a href="services.html#{i}" data-fb="{i}">{esc(n)}</a></li>' for i, n, d in SERVICES[:6])
-    fbg = "".join(f'<img src="img/{SVC_IMG[i]}" alt="" loading="lazy" data-fb="{i}">' for i, n, d in SERVICES[:6])
-    co = {"about": "millwrighting.jpg", "locations": "map.png", "industries": "conveyor-8.jpg", "careers": "concrete.jpg"}  # each page's lead photo
-    fbg += "".join(f'<img src="img/{v}" alt="" loading="lazy" data-fb="co-{k}">' for k, v in co.items())
-    ct = {"addr": "map-hazle.webp", "tel": "fab-11.jpg", "mail": "build-3.jpg"}  # HQ map, "Line down? Call" photo, design-build photo
-    fbg += "".join(f'<img src="img/{v}" alt="" loading="lazy" data-fb="ct-{k}">' for k, v in ct.items())
+    fbg = "".join(f'<img data-src="img/{SVC_IMG[i]}" alt="" loading="lazy" data-fb="{i}">' for i, n, d in SERVICES[:6])
+    co = {"about": "millwrighting.webp", "locations": "map.webp", "industries": "conveyor-8.webp", "careers": "concrete.webp"}  # each page's lead photo
+    fbg += "".join(f'<img data-src="img/{v}" alt="" loading="lazy" data-fb="co-{k}">' for k, v in co.items())
+    ct = {"addr": "map-hazle.webp", "tel": "fab-11.webp", "mail": "build-3.webp"}  # HQ map, "Line down? Call" photo, design-build photo
+    fbg += "".join(f'<img data-src="img/{v}" alt="" loading="lazy" data-fb="ct-{k}">' for k, v in ct.items())
     return f'''<footer>
   <div class="fbg" aria-hidden="true">{fbg}</div>
   <div class="wrap">
     <div class="grid">
-      <div><img class="logo" src="img/logo.jpg" alt="Gottstein Corporation" loading="lazy"><p>Industrial and commercial contracting since 1984.</p>
+      <div><img class="logo" src="img/logo.webp" alt="Gottstein Corporation" width="84" height="84" loading="lazy"><p>Industrial and commercial contracting since 1984.</p>
         <div class="social"><a href="https://www.linkedin.com/company/gottstein-corporation" target="_blank" rel="noopener" aria-label="Gottstein on LinkedIn">{IN_SVG}</a><a href="https://www.facebook.com/GottsteinCorporation/" target="_blank" rel="noopener" aria-label="Gottstein on Facebook">{FB_SVG}</a></div></div>
       <div><h4>Services</h4><ul>{svc}</ul></div>
       <div><h4>Company</h4><ul><li><a data-fb="co-about" href="about.html">About</a></li><li><a data-fb="co-locations" href="locations.html">Locations</a></li><li><a data-fb="co-industries" href="index.html#industries">Industries</a></li><li><a data-fb="co-careers" href="https://apply.workable.com/gottstein-corporation/?lng=en" target="_blank" rel="noopener">Careers ↗</a></li></ul></div>
@@ -103,9 +103,13 @@ def where(big=False):
         items += (f'<li class="office{" hq on" if i == "hazle" else ""}" id="{i}" data-q="{q}">'
                   f'<button type="button" class="pick"><i class="pin">{PIN}</i><span class="mono">{r}</span><b>{c}</b><span class="addr">{"<br>".join(a)}</span></button>'
                   f'<div class="acts"><a href="{tel(p)}">{CALL}{p}</a><a class="dir" href="{d}" target="_blank" rel="noopener">{NAV}Directions ↗</a></div></li>\n')
-    first = OFFICES[0][4]
+    # ponytail: static OSM map per office (fast on phones); the live Google map (~1 MB of script) loads only on request
+    imgs = ""
+    for k, (i, r, c, a, q, p) in enumerate(OFFICES):
+        ss = f'srcset="img/map-{i}.webp 640w, img/map-{i}-lg.webp 1200w"'
+        imgs += (f'<img class="on" {ss} src="img/map-{i}.webp"' if k == 0 else f'<img data-{ss}') + f' sizes="(max-width:960px) 100vw, 900px" alt="Map: {c}" data-id="{i}" loading="lazy">'
     return (f'<div class="where{" big" if big else ""}">\n'
-            f'  <div class="map"><iframe class="on" title="Map: {OFFICES[0][2]}" src="https://maps.google.com/maps?q={quote(first)}&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>\n'
+            f'  <div class="map">{imgs}<i class="mpin">{PIN}</i><small class="osm">© OpenStreetMap</small><button class="live" type="button">{NAV}Interactive map</button></div>\n'
             f'  <ul class="offices">\n{items}  </ul>\n</div>')
 
 if __name__ == "__main__":

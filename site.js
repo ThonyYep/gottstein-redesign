@@ -36,19 +36,25 @@ if(!calm){
   addEventListener('scroll',()=>t||(t=requestAnimationFrame(run)),{passive:true});addEventListener('resize',run);run();
 }
 
-// Maps: hover, focus or tap an office and the map fades to it. Each office's map loads once, then is reused.
+// Maps: static map images cross-fade per office. "Interactive map" swaps in the live Google map for the office on screen.
 document.querySelectorAll('.where').forEach(w=>{
-  const map=w.querySelector('.map'),offices=[...w.querySelectorAll('.office')],cache={};
-  const first=map.querySelector('iframe');cache[offices[0].dataset.q]=first;first.dataset.ok=1;
-  let timer;
-  const show=li=>{
-    offices.forEach(o=>o.classList.toggle('on',o===li));
-    const q=li.dataset.q;let f=cache[q];
-    const reveal=()=>map.querySelectorAll('iframe').forEach(x=>x.classList.toggle('on',x===f));
-    if(!f){f=cache[q]=document.createElement('iframe');f.title='Map: '+li.querySelector('b').textContent;f.referrerPolicy='no-referrer-when-downgrade';
-      f.src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=14&output=embed';f.onload=()=>setTimeout(()=>{f.dataset.ok=1;if(li.classList.contains('on'))reveal()},500);map.append(f)}
-    else if(f.dataset.ok)reveal();
+  const map=w.querySelector('.map'),offices=[...w.querySelectorAll('.office')];
+  let timer,cur=offices[0],frame;
+  const live=()=>{
+    if(!frame){frame=document.createElement('iframe');frame.referrerPolicy='no-referrer-when-downgrade';frame.onload=()=>frame.classList.add('on');map.append(frame);map.classList.add('is-live')}
+    frame.title='Map: '+cur.querySelector('b').textContent;
+    frame.src='https://maps.google.com/maps?q='+encodeURIComponent(cur.dataset.q)+'&z=14&output=embed';
   };
+  const show=li=>{
+    if(li===cur&&!frame)return;cur=li;
+    offices.forEach(o=>o.classList.toggle('on',o===li));
+    const img=map.querySelector(`img[data-id="${li.id}"]`);
+    if(img.dataset.srcset){img.srcset=img.dataset.srcset;img.removeAttribute('data-srcset')}
+    const go=()=>{if(cur===li)map.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i===img))};
+    img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true});
+    if(frame)live();
+  };
+  map.querySelector('.live').addEventListener('click',live);
   offices.forEach(li=>{
     li.addEventListener('mouseenter',()=>{clearTimeout(timer);timer=setTimeout(()=>show(li),120)});
     li.addEventListener('mouseleave',()=>clearTimeout(timer));
@@ -112,3 +118,8 @@ document.querySelectorAll('footer').forEach(f => {
     ['mouseleave', 'blur'].forEach(e => a.addEventListener(e, () => set()));
   });
 });
+
+// Menu cards and footer backgrounds load their photos on first use, not on page load
+const loadImgs=root=>root.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+document.querySelectorAll('.mm').forEach(m=>['mouseenter','focusin'].forEach(e=>m.addEventListener(e,()=>loadImgs(m),{once:true})));
+document.querySelectorAll('footer').forEach(f=>f.querySelectorAll('a[data-fb]').forEach(a=>['mouseenter','focus'].forEach(e=>a.addEventListener(e,()=>loadImgs(f),{once:true}))));
