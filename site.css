@@ -453,11 +453,12 @@ footer{position:relative;isolation:isolate;overflow:hidden}
 .where .map img.on{opacity:1}
 .mpin{position:absolute;left:50%;top:50%;z-index:1;width:46px;height:46px;margin:-42px 0 0 -23px;color:var(--hivis);filter:drop-shadow(0 4px 5px rgba(10,21,32,.5));pointer-events:none}
 .mpin svg{width:100%;height:100%;fill:var(--ink);stroke-width:2}
-.where .live{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;background:var(--ink);color:#fff;font:700 .85rem/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(10,21,32,.3)}
+.where .live{position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;background:var(--ink);color:#fff;font:700 .85rem/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(10,21,32,.3)}
 .where .live:hover{background:var(--blue)}
 .where .live svg{width:18px;height:18px}
 .where .osm{position:absolute;right:8px;bottom:6px;z-index:1;font-size:.68rem;color:var(--ink);background:rgba(255,255,255,.8);padding:1px 6px}
 .where .map.is-live .mpin,.where .map.is-live .live,.where .map.is-live .osm{display:none}
+.where .map.is-live .mbtns{z-index:4}
 .where .map iframe{z-index:3}
 /* Titles fill in word by word (site.js adds .tw only when motion is allowed) */
 .tw{-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px currentColor;transition:-webkit-text-fill-color .55s var(--ease)}
@@ -465,3 +466,16 @@ footer{position:relative;isolation:isolate;overflow:hidden}
 @media (max-width:600px){.tw{-webkit-text-stroke-width:1px}}
 /* Text under titles brightens with scroll */
 .rw{transition:opacity .25s linear}
+/* Map: "Open in maps" chooser (Google, Apple, Waze, or the phone's default app) */
+.where .map img{cursor:pointer}
+.mbtns{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;flex-wrap:wrap;gap:8px}
+.openin-b{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;background:var(--hivis);color:var(--ink);font-family:inherit;font-weight:700;font-size:.85rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(10,21,32,.3)}
+.openin-b:hover{background:#fff}
+.openin-b svg{width:18px;height:18px}
+.openin{position:absolute;left:14px;bottom:64px;z-index:5;min-width:230px;background:#fff;box-shadow:0 18px 40px rgba(10,21,32,.35);padding:8px 0}
+.openin p{margin:0;padding:8px 16px 6px;color:var(--steel);font-size:.7rem}
+.openin p b{color:var(--ink)}
+.openin a{display:block;padding:12px 16px;font-weight:700;text-decoration:none;border-top:1px solid var(--line)}
+.openin a:hover,.openin a:focus-visible{background:var(--paper);color:var(--blue-t)}
+.openin a[hidden]{display:none}
+.tl .tw{-webkit-text-stroke-width:1px}

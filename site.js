@@ -53,8 +53,20 @@ document.querySelectorAll('.where').forEach(w=>{
     const go=()=>{if(cur===li)map.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i===img))};
     img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true});
     if(frame)live();
+    if(!sheet.hidden)fill();
   };
   map.querySelector('.live').addEventListener('click',live);
+  // Open in maps: exact coordinates for Google, Apple, Waze, or (Android) the phone's default maps app
+  const sheet=w.querySelector('.openin'),ob=map.querySelector('.openin-b');
+  const fill=()=>{const ll=cur.dataset.ll,name=cur.querySelector('b').textContent,label=encodeURIComponent('Gottstein Corporation, '+name);
+    const u={google:`https://www.google.com/maps/search/?api=1&query=${ll}`,apple:`https://maps.apple.com/?ll=${ll}&q=${label}`,waze:`https://waze.com/ul?ll=${ll}&navigate=yes`,geo:`geo:${ll}?q=${ll}(${label})`};
+    sheet.querySelectorAll('a').forEach(a=>a.href=u[a.dataset.p]);sheet.querySelector('b').textContent=name;
+    sheet.querySelector('[data-p="geo"]').hidden=!/Android/i.test(navigator.userAgent)};
+  const toggle=o=>{sheet.hidden=!o;ob.setAttribute('aria-expanded',o);if(o){fill();sheet.querySelector('a').focus({preventScroll:true})}};
+  ob.addEventListener('click',e=>{e.stopPropagation();toggle(sheet.hidden)});
+  map.querySelectorAll('img').forEach(i=>i.addEventListener('click',e=>{e.stopPropagation();toggle(true)}));
+  document.addEventListener('click',e=>{if(!sheet.hidden&&!sheet.contains(e.target))toggle(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){toggle(false);ob.focus()}});
   offices.forEach(li=>{
     li.addEventListener('mouseenter',()=>{clearTimeout(timer);timer=setTimeout(()=>show(li),120)});
     li.addEventListener('mouseleave',()=>clearTimeout(timer));
@@ -130,7 +142,7 @@ const splitWords=(el,cls)=>{const out=[];const walk=n=>[...n.childNodes].forEach
   else if(c.nodeType===1&&!c.matches('svg,img,br'))walk(c)});walk(el);return out};
 if(!calm&&'IntersectionObserver' in window){
   // Section titles fill in word by word, like the verbs, the first time they scroll into view.
-  document.querySelectorAll('main h2').forEach(h=>{
+  document.querySelectorAll('main h2, main .tl h3').forEach(h=>{
     const w=splitWords(h,'tw');h.setAttribute('aria-label',h.textContent.trim());
     const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();w.forEach((s,i)=>setTimeout(()=>s.classList.add('lit'),i*130))},{threshold:.6});o.observe(h);
   });

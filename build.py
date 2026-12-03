@@ -95,12 +95,16 @@ def footer():
   </div>
 </footer>'''
 
+# exact pin per office (geocoded from the street address)
+LL = {"hazle": "40.9244834,-76.0394493", "bakersfield": "35.402718,-119.048542", "colorado": "39.791075,-104.951238",
+      "dallas": "32.7801122,-96.7700851", "montreal": "45.5015542,-73.5707884", "mexico": "20.6206915,-87.0802683"}
+
 def where(big=False):
     """Office list + Google map. Hover, focus or tap an office: the map fades to it."""
     items = ""
     for i, r, c, a, q, p in OFFICES:
         d = "https://www.google.com/maps/dir/?api=1&destination=" + quote(q)
-        items += (f'<li class="office{" hq on" if i == "hazle" else ""}" id="{i}" data-q="{q}">'
+        items += (f'<li class="office{" hq on" if i == "hazle" else ""}" id="{i}" data-q="{q}" data-ll="{LL[i]}">'
                   f'<button type="button" class="pick"><i class="pin">{PIN}</i><span class="mono">{r}</span><b>{c}</b><span class="addr">{"<br>".join(a)}</span></button>'
                   f'<div class="acts"><a href="{tel(p)}">{CALL}{p}</a><a class="dir" href="{d}" target="_blank" rel="noopener">{NAV}Directions ↗</a></div></li>\n')
     # ponytail: static OSM map per office (fast on phones); the live Google map (~1 MB of script) loads only on request
@@ -109,7 +113,8 @@ def where(big=False):
         ss = f'srcset="img/map-{i}.webp 640w, img/map-{i}-lg.webp 1200w"'
         imgs += (f'<img class="on" {ss} src="img/map-{i}.webp"' if k == 0 else f'<img data-{ss}') + f' sizes="(max-width:960px) 100vw, 900px" alt="Map: {c}" data-id="{i}" loading="lazy">'
     return (f'<div class="where{" big" if big else ""}">\n'
-            f'  <div class="map">{imgs}<i class="mpin">{PIN}</i><small class="osm">© OpenStreetMap</small><button class="live" type="button">{NAV}Interactive map</button></div>\n'
+            f'  <div class="map">{imgs}<i class="mpin">{PIN}</i><small class="osm">© OpenStreetMap</small><div class="mbtns"><button class="openin-b" type="button" aria-expanded="false" aria-controls="openin-{"b" if big else "s"}">{PIN}Open in maps</button><button class="live" type="button">{NAV}Live map</button></div>'
+            f'<div class="openin" id="openin-{"b" if big else "s"}" hidden><p class="mono">Open <b></b> in</p><a data-p="google" target="_blank" rel="noopener">Google Maps ↗</a><a data-p="apple" target="_blank" rel="noopener">Apple Maps ↗</a><a data-p="waze" target="_blank" rel="noopener">Waze ↗</a><a data-p="geo">Default maps app ↗</a></div></div>\n'
             f'  <ul class="offices">\n{items}  </ul>\n</div>')
 
 if __name__ == "__main__":
