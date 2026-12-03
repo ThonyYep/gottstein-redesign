@@ -479,3 +479,5 @@ footer{position:relative;isolation:isolate;overflow:hidden}
 .openin a:hover,.openin a:focus-visible{background:var(--paper);color:var(--blue-t)}
 .openin a[hidden]{display:none}
 .tl .tw{-webkit-text-stroke-width:1px}
+.openin.at-card{left:24px;bottom:auto;top:calc(100% - 10px);z-index:20}
+.office:has(.openin){z-index:20}
