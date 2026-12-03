@@ -27,13 +27,15 @@ document.querySelectorAll('.svc img').forEach(img=>{img.dataset.par='.06';img.da
 const par=[...document.querySelectorAll('[data-par]')],heroTx=document.querySelector('.hero .wrap');
 if(!calm){
   let t=0;const run=()=>{t=0;
-    par.forEach(el=>{const r=el.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-      const s=+(el.dataset.s||1),m=s>1?r.height*(s-1)/2*.9:r.height*.07,y=((r.top+r.height/2)-innerHeight/2)*-(+el.dataset.par);
+    // read every position first, then write every transform: one layout per frame, not one per image
+    const vh=innerHeight,rs=par.map(el=>el.parentNode.getBoundingClientRect()),hh=heroTx&&heroTx.parentNode.offsetHeight,sy=scrollY;
+    par.forEach((el,i)=>{const r=rs[i];if(r.bottom<0||r.top>vh)return;
+      const s=+(el.dataset.s||1),m=s>1?r.height*(s-1)/2*.9:r.height*.07,y=((r.top+r.height/2)-vh/2)*-(+el.dataset.par);
       el.style.transform=`translate3d(0,${Math.max(-m,Math.min(m,y)).toFixed(1)}px,0)${s>1?` scale(${s})`:''}`});
     // hero text drifts up and fades a little as the page scrolls away from it
-    if(heroTx){const h=heroTx.parentNode.offsetHeight,y=Math.min(scrollY,h);heroTx.style.transform=`translate3d(0,${(y*-.12).toFixed(1)}px,0)`;heroTx.style.opacity=(1-y/h*.6).toFixed(3)}
+    if(heroTx){const y=Math.min(sy,hh);heroTx.style.transform=`translate3d(0,${(y*-.12).toFixed(1)}px,0)`;heroTx.style.opacity=(1-y/hh*.6).toFixed(3)}
   };
-  addEventListener('scroll',()=>t||(t=requestAnimationFrame(run)),{passive:true});addEventListener('resize',run);run();
+  const tk=()=>t||(t=requestAnimationFrame(run));addEventListener('scroll',tk,{passive:true});addEventListener('resize',tk);tk();
 }
 
 // Map links. Android: geo: opens the default map app, or Android's own "Open with" chooser when several are installed.
