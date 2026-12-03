@@ -185,3 +185,14 @@ if(!calm&&'IntersectionObserver' in window){
     w.forEach((s,i)=>{s.style.opacity=.16+.84*Math.min(1,Math.max(0,k-i))})})};
   const tick=()=>raf||(raf=requestAnimationFrame(paint));addEventListener('scroll',()=>{armed=true;tick()},{passive:true});addEventListener('resize',tick);
 }
+
+// Home hero slideshow. ponytail: plain setTimeout loop, no slider lib
+{const sl=[...document.querySelectorAll('.hero .bg .sl')],dots=document.querySelector('.sdots');
+if(sl.length>1&&dots){const db=[...dots.querySelectorAll('button:not(.spause)')],pb=dots.querySelector('.spause'),D=6000;let i=0,t,paused=calm;
+const ld=n=>sl[n%sl.length].classList.add('ld');
+const go=n=>{i=(n+sl.length)%sl.length;ld(i);setTimeout(()=>ld(i+1),D/2);sl.forEach((s,k)=>s.classList.toggle('on',k===i));db.forEach((b,k)=>b.toggleAttribute('aria-current',k===i));sched()};
+const sched=()=>{clearTimeout(t);if(!paused&&!document.hidden)t=setTimeout(()=>go(i+1),D)};
+const setP=p=>{paused=p;dots.classList.toggle('paused',p);pb.setAttribute('aria-label',p?'Play slideshow':'Pause slideshow');pb.innerHTML=p?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';sched()};
+dots.style.setProperty('--sd',D+'ms');db.forEach((b,k)=>b.onclick=()=>go(k));pb.onclick=()=>setP(!paused);
+document.addEventListener('visibilitychange',sched);
+addEventListener('load',()=>{setP(paused);go(0)});}}

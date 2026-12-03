@@ -484,3 +484,19 @@ footer{position:relative;isolation:isolate;overflow:hidden}
 .ios-group a:last-child{border-bottom:0}
 .ios-group a:active,.ios-cancel:active{background:rgba(220,220,225,.94)}
 .ios-cancel{display:block;width:100%;margin-top:8px;padding:17px;border:0;font-family:inherit;font-weight:600;font-size:20px;line-height:1.2;color:#007aff;cursor:pointer}
+
+/* Home hero slideshow: crossfade + slow zoom, the same 4 photos as the current site */
+.hero .bg .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.4s var(--ease),transform 7.5s linear}
+.hero .bg .sl.ld{background-image:var(--bg)}
+.hero .bg .sl.on{opacity:1;transform:scale(1)}
+.sdots{position:absolute;z-index:3;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vh,40px);display:flex;align-items:center;gap:6px}
+.sdots button{width:34px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.sdots i{display:block;height:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.sdots i::after{content:"";display:block;height:100%;background:var(--hivis);transform:scaleX(0);transform-origin:left}
+.sdots [aria-current] i::after{transform:scaleX(1);transition:transform var(--sd,6s) linear}
+.sdots.paused [aria-current] i::after{transition:none}
+.sdots .spause{width:28px;color:#fff;opacity:.8}
+.sdots .spause svg{width:14px;height:14px;margin:auto}
+.sdots .spause:hover{opacity:1}
+@media (max-width:700px){.hero .bg .sl.ld{background-image:var(--bgm)}.sdots{top:14px;bottom:auto;right:14px}}
+@media (prefers-reduced-motion:reduce){.hero .bg .sl{transition:opacity .4s;transform:none}}
