@@ -165,18 +165,21 @@ const splitWords=(el,cls)=>{const out=[];const walk=n=>[...n.childNodes].forEach
   else if(c.nodeType===1&&!c.matches('svg,img,br'))walk(c)});walk(el);return out};
 if(!calm&&'IntersectionObserver' in window){
   // Section titles fill in word by word, like the verbs, the first time they scroll into view.
-  document.querySelectorAll('main h2, main .tl h3').forEach(h=>{
-    const w=splitWords(h,'tw');h.setAttribute('aria-label',h.textContent.trim());
-    const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();w.forEach((s,i)=>setTimeout(()=>s.classList.add('lit'),i*130))},{threshold:.6});o.observe(h);
-  });
+  // ponytail: words are split only when a title or paragraph nears the screen, so page load does no layout work for them.
+  const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);const h=e.target;
+    h.setAttribute('aria-label',h.textContent.trim());const w=splitWords(h,'tw');
+    const o=new IntersectionObserver(([x])=>{if(!x.isIntersecting)return;o.disconnect();w.forEach((s,i)=>setTimeout(()=>s.classList.add('lit'),i*130))},{threshold:.6});o.observe(h)}),{rootMargin:'0px 0px 60% 0px'});
+  document.querySelectorAll('main h2, main .tl h3').forEach(h=>near.observe(h));
   // Text under titles: words brighten with the scroll position (and dim again when you scroll back up).
-  // ponytail: text already on screen at load stays solid; nothing dims until the first scroll
-  const ps=[...document.querySelectorAll('main .head > p, main h2 ~ p:not(.note):not(.eyebrow), main .sv .cols > div > p')].filter(p=>p.getBoundingClientRect().top>innerHeight).map(p=>({p,w:splitWords(p,'rw')}));
+  // Text already on screen at load stays solid; nothing dims until the first scroll.
+  const ps=new Map([...document.querySelectorAll('main .head > p, main h2 ~ p:not(.note):not(.eyebrow), main .sv .cols > div > p')].map(p=>[p,{p,w:null}]));
   let armed=false;
-  const live=new Set(),vis=new IntersectionObserver(es=>{es.forEach(e=>{const x=ps.find(q=>q.p===e.target);e.isIntersecting?live.add(x):live.delete(x)});tick()},{rootMargin:'20% 0px'});
+  const live=new Set(),vis=new IntersectionObserver(es=>{es.forEach(e=>{const x=ps.get(e.target);
+    if(!x.w){if(!e.isIntersecting)return;if(!armed&&e.boundingClientRect.top<innerHeight){vis.unobserve(e.target);return}x.w=splitWords(x.p,'rw')}
+    e.isIntersecting?live.add(x):live.delete(x)});tick()},{rootMargin:'20% 0px'});
   ps.forEach(x=>vis.observe(x.p));
   let raf=0;const paint=()=>{raf=0;if(!armed)return;const vh=innerHeight;live.forEach(({p,w})=>{
     const k=Math.min(1,Math.max(0,(vh*.92-p.getBoundingClientRect().top)/(vh*.5)))*w.length*1.1;
     w.forEach((s,i)=>{s.style.opacity=.16+.84*Math.min(1,Math.max(0,k-i))})})};
-  const tick=()=>raf||(raf=requestAnimationFrame(paint));addEventListener('scroll',()=>{armed=true;tick()},{passive:true});addEventListener('resize',paint);paint();setTimeout(paint,300);
+  const tick=()=>raf||(raf=requestAnimationFrame(paint));addEventListener('scroll',()=>{armed=true;tick()},{passive:true});addEventListener('resize',tick);
 }
