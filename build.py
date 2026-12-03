@@ -75,6 +75,8 @@ FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 def footer():
     svc = "".join(f'<li><a href="services.html#{i}" data-fb="{i}">{esc(n)}</a></li>' for i, n, d in SERVICES[:6])
     fbg = "".join(f'<img src="img/{SVC_IMG[i]}" alt="" loading="lazy" data-fb="{i}">' for i, n, d in SERVICES[:6])
+    co = {"about": "millwrighting.jpg", "locations": "map.png", "industries": "conveyor-8.jpg", "careers": "concrete.jpg"}  # each page's lead photo
+    fbg += "".join(f'<img src="img/{v}" alt="" loading="lazy" data-fb="co-{k}">' for k, v in co.items())
     return f'''<footer>
   <div class="fbg" aria-hidden="true">{fbg}</div>
   <div class="wrap">
@@ -82,7 +84,7 @@ def footer():
       <div><img class="logo" src="img/logo.jpg" alt="Gottstein Corporation" loading="lazy"><p>Industrial and commercial contracting since 1984.</p>
         <div class="social"><a href="https://www.linkedin.com/company/gottstein-corporation" target="_blank" rel="noopener" aria-label="Gottstein on LinkedIn">{IN_SVG}</a><a href="https://www.facebook.com/GottsteinCorporation/" target="_blank" rel="noopener" aria-label="Gottstein on Facebook">{FB_SVG}</a></div></div>
       <div><h4>Services</h4><ul>{svc}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="locations.html">Locations</a></li><li><a href="index.html#industries">Industries</a></li><li><a href="https://apply.workable.com/gottstein-corporation/?lng=en" target="_blank" rel="noopener">Careers ↗</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a data-fb="co-about" href="about.html">About</a></li><li><a data-fb="co-locations" href="locations.html">Locations</a></li><li><a data-fb="co-industries" href="index.html#industries">Industries</a></li><li><a data-fb="co-careers" href="https://apply.workable.com/gottstein-corporation/?lng=en" target="_blank" rel="noopener">Careers ↗</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>39 Elm Road, Hazle Township, PA 18202</li><li><a href="tel:+15704547162">570-454-7162</a></li><li><a href="mailto:info@gottsteincorporation.com">info@gottsteincorporation.com</a></li></ul></div>
     </div>
     <div class="ftrust"><h4>Memberships &amp; standards</h4>
