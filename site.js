@@ -93,13 +93,13 @@ if(toc.length){
 
 // Services and Locations mega menus: hover an item, the card fades to its photo or map and links to it
 document.querySelectorAll('.pcard.sw').forEach(card => {
-  const list = card.parentElement.querySelector('.plist'), [lab, title] = [card.querySelector('.mono'), card.querySelector('b')];
+  const [lab, title] = [card.querySelector('.mono'), card.querySelector('b')];
   const base = [card.getAttribute('href'), lab.textContent, title.textContent];
   const set = (k, a) => {
     card.querySelectorAll('img,i[data-sw]').forEach(i => i.classList.toggle('on', k ? i.dataset.sw === k : !i.dataset.sw));
     card.classList.toggle('pinned', !!k);
     [card.href, lab.textContent, title.textContent] = a ? [a.href, (a.dataset.lab || a.querySelector('.n').textContent + (card.dataset.suf || '')), a.querySelector('b').textContent] : base;
   };
-  list.querySelectorAll('a[data-sw]').forEach(a => ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => set(a.dataset.sw, a))));
+  card.parentElement.querySelectorAll('a[data-sw]').forEach(a => ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => set(a.dataset.sw, a))));
   card.closest('.mm').addEventListener('mouseleave', () => set());
 });
