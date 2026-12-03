@@ -73,8 +73,10 @@ IN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.85.25-1.45 1.5-1.45h1.55V4.47A20 20 0 0 0 14.3 4.3c-2.25 0-3.8 1.37-3.8 3.9v2.3H8v3h2.5V21z"/></svg>'
 
 def footer():
-    svc = "".join(f'<li><a href="services.html#{i}">{esc(n)}</a></li>' for i, n, d in SERVICES[:6])
+    svc = "".join(f'<li><a href="services.html#{i}" data-fb="{i}">{esc(n)}</a></li>' for i, n, d in SERVICES[:6])
+    fbg = "".join(f'<img src="img/{SVC_IMG[i]}" alt="" loading="lazy" data-fb="{i}">' for i, n, d in SERVICES[:6])
     return f'''<footer>
+  <div class="fbg" aria-hidden="true">{fbg}</div>
   <div class="wrap">
     <div class="grid">
       <div><img class="logo" src="img/logo.jpg" alt="Gottstein Corporation" loading="lazy"><p>Industrial and commercial contracting since 1984.</p>

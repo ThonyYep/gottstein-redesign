@@ -103,3 +103,12 @@ document.querySelectorAll('.pcard.sw').forEach(card => {
   card.parentElement.querySelectorAll('a[data-sw]').forEach(a => ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => set(a.dataset.sw, a))));
   card.closest('.mm').addEventListener('mouseleave', () => set());
 });
+
+// Footer services: hover or focus a link, its photo fades in behind the footer
+document.querySelectorAll('footer').forEach(f => {
+  const set = k => f.querySelectorAll('.fbg img').forEach(i => i.classList.toggle('on', i.dataset.fb === k));
+  f.querySelectorAll('a[data-fb]').forEach(a => {
+    ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => set(a.dataset.fb)));
+    ['mouseleave', 'blur'].forEach(e => a.addEventListener(e, () => set()));
+  });
+});
