@@ -2,6 +2,7 @@
 # ponytail: plain string templates; swap for a real static-site tool only if the page count grows a lot.
 import re, pathlib
 from urllib.parse import quote
+from icons import CALL, PIN, NAV
 
 SERVICES = [
     ("contracting", "Contracting & design-build", "Facilities, equipment and systems, turnkey."),
@@ -89,8 +90,8 @@ def where(big=False):
     for i, r, c, a, q, p in OFFICES:
         d = "https://www.google.com/maps/dir/?api=1&destination=" + quote(q)
         items += (f'<li class="office{" hq on" if i == "hazle" else ""}" id="{i}" data-q="{q}">'
-                  f'<button type="button" class="pick"><span class="mono">{r}</span><b>{c}</b><span class="addr">{"<br>".join(a)}</span></button>'
-                  f'<div class="acts"><a href="{tel(p)}">{p}</a><a class="dir" href="{d}" target="_blank" rel="noopener">Directions ↗</a></div></li>\n')
+                  f'<button type="button" class="pick"><i class="pin">{PIN}</i><span class="mono">{r}</span><b>{c}</b><span class="addr">{"<br>".join(a)}</span></button>'
+                  f'<div class="acts"><a href="{tel(p)}">{CALL}{p}</a><a class="dir" href="{d}" target="_blank" rel="noopener">{NAV}Directions ↗</a></div></li>\n')
     first = OFFICES[0][4]
     return (f'<div class="where{" big" if big else ""}">\n'
             f'  <div class="map"><iframe class="on" title="Map: {OFFICES[0][2]}" src="https://maps.google.com/maps?q={quote(first)}&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>\n'

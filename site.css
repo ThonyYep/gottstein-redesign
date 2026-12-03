@@ -160,7 +160,8 @@ p{margin:0 0 1em}
 
 /* Closing CTA */
 .close{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding:clamp(72px,10vw,130px) 0}
-.close::after{content:"";position:absolute;inset:0;opacity:.18;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+/* Blueprint: fine 24px grid + strong 120px major lines, fading out at the edges */
+.close::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.32) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.32) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-2px -2px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 35%,rgba(0,0,0,.35) 100%);mask-image:radial-gradient(ellipse at 70% 40%,#000 35%,rgba(0,0,0,.35) 100%)}
 .close .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
 .close h2{font-size:clamp(2.1rem,5.4vw,4.6rem)}
 .close .ways{display:grid;gap:12px}
@@ -393,3 +394,17 @@ footer .base{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,
 /* Parallax image frames (site.js wraps the images) */
 .pxw{overflow:hidden;align-self:start}
 .pxw img{display:block;width:100%;will-change:transform}
+
+/* Hugeicons (stroke rounded), inline SVG */
+.close .ways a{justify-content:flex-start}
+.close .ways a>span:last-child{margin-left:auto}
+.ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);transition:background .25s,color .25s,border-color .25s}
+.ic svg{width:24px;height:24px}
+.close .ways a:hover .ic{background:var(--hivis);border-color:var(--hivis);color:var(--ink)}
+.pick{position:relative;padding-right:64px}
+.pick .pin{position:absolute;top:20px;right:22px;width:34px;height:34px;display:grid;place-items:center;color:var(--blue);border:1px solid var(--line);border-radius:50%;transition:background .3s,color .3s,border-color .3s}
+.pick .pin svg{width:19px;height:19px}
+.office.on .pin{background:var(--hivis);border-color:var(--hivis);color:var(--ink)}
+.acts a{display:inline-flex;align-items:center;gap:7px}
+.acts svg{width:18px;height:18px;flex:none}
+@media (max-width:480px){.ic{width:40px;height:40px}.ic svg{width:21px;height:21px}.close .ways a{gap:12px;padding:14px 16px}}
