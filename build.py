@@ -85,11 +85,11 @@ def footer():
     <div class="grid">
       <div><img class="logo" src="img/logo.webp" alt="Gottstein Corporation" width="84" height="84" loading="lazy"><p>Industrial and commercial contracting since 1984.</p>
         <div class="social"><a href="https://www.linkedin.com/company/gottstein-corporation" target="_blank" rel="noopener" aria-label="Gottstein on LinkedIn">{IN_SVG}</a><a href="https://www.facebook.com/GottsteinCorporation/" target="_blank" rel="noopener" aria-label="Gottstein on Facebook">{FB_SVG}</a></div></div>
-      <div><h4>Services</h4><ul>{svc}</ul></div>
-      <div><h4>Company</h4><ul><li><a data-fb="co-about" href="about.html">About</a></li><li><a data-fb="co-locations" href="locations.html">Locations</a></li><li><a data-fb="co-industries" href="index.html#industries">Industries</a></li><li><a data-fb="co-careers" href="https://apply.workable.com/gottstein-corporation/?lng=en" target="_blank" rel="noopener">Careers ↗</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination={quote(OFFICES[0][4])}" target="_blank" rel="noopener" data-fb="ct-addr">39 Elm Road, Hazle Township, PA 18202</a></li><li><a href="tel:+15704547162" data-fb="ct-tel">570-454-7162</a></li><li><a href="mailto:info@gottsteincorporation.com" data-fb="ct-mail">info@gottsteincorporation.com</a></li></ul></div>
+      <div><h3>Services</h3><ul>{svc}</ul></div>
+      <div><h3>Company</h3><ul><li><a data-fb="co-about" href="about.html">About</a></li><li><a data-fb="co-locations" href="locations.html">Locations</a></li><li><a data-fb="co-industries" href="index.html#industries">Industries</a></li><li><a data-fb="co-careers" href="https://apply.workable.com/gottstein-corporation/?lng=en" target="_blank" rel="noopener">Careers ↗</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination={quote(OFFICES[0][4])}" target="_blank" rel="noopener" data-fb="ct-addr">39 Elm Road, Hazle Township, PA 18202</a></li><li><a href="tel:+15704547162" data-fb="ct-tel">570-454-7162</a></li><li><a href="mailto:info@gottsteincorporation.com" data-fb="ct-mail">info@gottsteincorporation.com</a></li></ul></div>
     </div>
-    <div class="ftrust"><h4>Memberships &amp; standards</h4>
+    <div class="ftrust"><h3>Memberships &amp; standards</h3>
     {TRUST}</div>
     <div class="base"><span>© Gottstein Corporation</span><span>Draft redesign by ServiceLine Pro. Not for publication.</span></div>
   </div>
