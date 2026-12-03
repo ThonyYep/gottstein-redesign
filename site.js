@@ -90,3 +90,15 @@ if(toc.length){
   const o=io(e=>{if(e.isIntersecting)toc.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on&&getComputedStyle(a.parentNode.parentNode).display==='flex')a.parentNode.parentNode.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})})},{rootMargin:'-40% 0px -55% 0px'});
   o&&document.querySelectorAll('.sv').forEach(s=>o.observe(s));
 }
+
+// Services mega menu: hover a service, the card fades to its photo and links to it
+document.querySelectorAll('.pcard.sw').forEach(card => {
+  const list = card.parentElement.querySelector('.plist'), [lab, title] = [card.querySelector('.mono'), card.querySelector('b')];
+  const base = [card.getAttribute('href'), lab.textContent, title.textContent];
+  const set = (k, a) => {
+    card.querySelectorAll('img').forEach(i => i.classList.toggle('on', k ? i.dataset.sw === k : !i.dataset.sw));
+    [card.href, lab.textContent, title.textContent] = a ? [a.href, a.querySelector('.n').textContent + ' · Service', a.querySelector('b').textContent] : base;
+  };
+  list.querySelectorAll('a[data-sw]').forEach(a => ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => set(a.dataset.sw, a))));
+  card.closest('.mm').addEventListener('mouseleave', () => set());
+});

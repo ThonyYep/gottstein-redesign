@@ -408,3 +408,7 @@ footer .base{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,
 .acts a{display:inline-flex;align-items:center;gap:7px}
 .acts svg{width:18px;height:18px;flex:none}
 @media (max-width:480px){.ic{width:40px;height:40px}.ic svg{width:21px;height:21px}.close .ways a{gap:12px;padding:14px 16px}}
+
+/* Services mega menu: card photo cross-fades to the hovered service */
+.pcard.sw img{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.pcard.sw img:not(.on){opacity:0}

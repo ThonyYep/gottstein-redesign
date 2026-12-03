@@ -15,6 +15,7 @@ SERVICES = [
     ("relocation", "Plant relocation", "One machine or a whole factory."),
     ("gbgs", "Building & Ground Services", "One vendor for all your sites."),
 ]
+SVC_IMG = {'contracting': 'build-3.jpg', 'engineering': 'equip-1.jpg', 'conveyors': 'conveyor-7.jpg', 'millwrighting': 'conveyor-6.jpg', 'piping': 'piping-5.jpg', 'fabrication': 'fab-11.jpg', 'maintenance': 'maintenance.jpg', 'relocation': 'conveyor-2.jpg', 'gbgs': 'hvac.jpg'}  # same photos as services.html
 INDUSTRIES = ["Bakery", "Snack", "Beverage", "Dairy", "Meat", "Poultry", "Fruit", "Packaging", "Textiles"]
 # id, region, city, address lines, map query, phone
 OFFICES = [
@@ -35,9 +36,10 @@ def header(cur):
         return (f'      <div class="mm"><a class="mm-t" href="{href}"{c}>{label}</a>'
                 f'<button class="mm-b" type="button" aria-expanded="false" aria-label="{label} menu">{CHEV}</button>\n'
                 f'        <div class="panel"><div class="wrap pg">{body}</div></div>\n      </div>\n')
-    svc = "".join(f'<li><a href="services.html#{i}"><span class="n">{k+1:02d}</span><b>{esc(n)}</b><small>{d}</small></a></li>' for k, (i, n, d) in enumerate(SERVICES))
+    svc = "".join(f'<li><a href="services.html#{i}" data-sw="{i}"><span class="n">{k+1:02d}</span><b>{esc(n)}</b><small>{d}</small></a></li>' for k, (i, n, d) in enumerate(SERVICES))
+    pics = "".join(f'<img src="img/{SVC_IMG[i]}" alt="" loading="lazy" data-sw="{i}">' for i, n, d in SERVICES)
     svc = (f'<div><p class="plabel mono">Services</p><ul class="plist c3">{svc}</ul></div>'
-           '<a class="pcard" href="tel:+15704547162"><img src="img/fab-11.jpg" alt="" loading="lazy"><span class="mono">24/7 emergency repair</span><b>Line down? Call 570-454-7162</b></a>')
+           f'<a class="pcard sw" href="tel:+15704547162"><img class="on" src="img/fab-11.jpg" alt="" loading="lazy">{pics}<span class="mono">24/7 emergency repair</span><b>Line down? Call 570-454-7162</b></a>')
     ind = "".join(f'<li><a href="index.html#industries"><b>{n}</b></a></li>' for n in INDUSTRIES)
     ind = (f'<div><p class="plabel mono">Industries we serve</p><ul class="plist c3 tight">{ind}</ul>'
            '<p class="plabel mono" style="margin-top:22px">Selected work</p><ul class="plist c3"><li><a href="index.html#industries"><b>High-speed bread baking line</b><small>Inside a running bakery</small></a></li><li><a href="index.html#industries"><b>Wastewater treatment facility</b><small>For a food processing plant</small></a></li><li><a href="index.html#industries"><b>Packaging line integration</b><small>For a foodservice supplier</small></a></li></ul></div>'
