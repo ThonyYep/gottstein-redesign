@@ -36,11 +36,32 @@ if(!calm){
   addEventListener('scroll',()=>t||(t=requestAnimationFrame(run)),{passive:true});addEventListener('resize',run);run();
 }
 
-const ua=navigator.userAgent,droid=/Android/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-const setMapLink=(a,li,dir)=>{const ll=li.dataset.ll,label=encodeURIComponent('Gottstein Corporation, '+li.querySelector('b').textContent);
-  a.href=droid?`geo:0,0?q=${ll}(${label})`:ios?`https://maps.apple.com/?${dir?'daddr':'ll'}=${ll}&q=${label}`
-        :dir?`https://www.google.com/maps/dir/?api=1&destination=${ll}`:`https://www.google.com/maps/search/?api=1&query=${ll}`;
+// Map links. Android: geo: opens the default map app, or Android's own "Open with" chooser when several are installed.
+// iPhone: iOS has no chooser for websites, so we show an iOS-style action sheet (like Yelp or OpenTable do). Each option is the app's
+// universal link: it opens the installed app, or that map on the web if the app is missing. Desktop: Google Maps in a new tab.
+// ponytail: add ?ios to the URL to preview the iPhone sheet on any device.
+const ua=navigator.userAgent,droid=/Android/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||/[?&]ios(&|$)/.test(location.search);
+const mapUrls=(ll,label,dir)=>({apple:`https://maps.apple.com/?${dir?'daddr':'ll'}=${ll}&q=${label}`,
+  google:dir?`https://www.google.com/maps/dir/?api=1&destination=${ll}`:`https://www.google.com/maps/search/?api=1&query=${ll}`,
+  waze:`https://waze.com/ul?ll=${ll}${dir?'&navigate=yes':''}`});
+const setMapLink=(a,li,dir)=>{const ll=li.dataset.ll,name=li.querySelector('b').textContent,label=encodeURIComponent('Gottstein Corporation, '+name),u=mapUrls(ll,label,dir);
+  a.href=droid?`geo:0,0?q=${ll}(${label})`:ios?u.apple:u.google;
+  Object.assign(a.dataset,{mll:ll,mname:name,mdir:dir?1:''});
   if(droid||ios)a.removeAttribute('target')};
+if(ios){
+  const sh=document.createElement('div');sh.className='ios-sheet';sh.hidden=true;
+  sh.innerHTML='<div class="ios-bg"></div><div class="ios-box" role="dialog" aria-modal="true" aria-labelledby="ios-t"><div class="ios-group"><p id="ios-t"></p><a data-p="apple">Apple Maps</a><a data-p="google">Google Maps</a><a data-p="waze">Waze</a></div><button type="button" class="ios-cancel">Cancel</button></div>';
+  document.body.append(sh);let back=null;
+  const close=()=>{sh.classList.remove('up');setTimeout(()=>sh.hidden=true,250);if(back)back.focus()};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-mll]');if(!a)return;e.preventDefault();back=a;
+    const d=a.dataset,u=mapUrls(d.mll,encodeURIComponent('Gottstein Corporation, '+d.mname),!!d.mdir);
+    sh.querySelector('p').textContent=(d.mdir?'Directions to ':'Open ')+d.mname+' in';
+    sh.querySelectorAll('.ios-group a').forEach(x=>x.href=u[x.dataset.p]);
+    sh.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('up')));sh.querySelector('.ios-group a').focus({preventScroll:true})});
+  sh.querySelector('.ios-bg').onclick=sh.querySelector('.ios-cancel').onclick=close;
+  sh.querySelectorAll('.ios-group a').forEach(x=>x.addEventListener('click',()=>setTimeout(close,300)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)close()});
+}
 
 // Maps: static map images cross-fade per office. "Interactive map" swaps in the live Google map for the office on screen.
 document.querySelectorAll('.where').forEach(w=>{
