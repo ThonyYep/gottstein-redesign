@@ -1,23 +1,62 @@
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// Mobile menu: full-screen panel; a link, Escape or a wide screen closes it. Body scroll locks while open.
+// Menu: full-screen panel on mobile (a link, Escape or a wide screen closes it; body scroll locks while open).
+// Mega menus open on hover/focus on desktop (CSS); the chevron button toggles them for keyboard and touch.
 document.querySelectorAll('.top').forEach(top=>{
-  const b=top.querySelector('.menu-btn');
-  top.querySelectorAll('.links a').forEach((a,i)=>a.style.setProperty('--i',i));
-  const set=o=>{top.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+  const b=top.querySelector('.menu-btn'),mms=[...top.querySelectorAll('.mm')];
+  top.querySelectorAll('.links>a,.links>.mm').forEach((a,i)=>a.style.setProperty('--i',i));
+  const shut=()=>mms.forEach(m=>{m.classList.remove('open');m.querySelector('.mm-b').setAttribute('aria-expanded',false)});
+  const set=o=>{top.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(!o)shut()};
   b.onclick=()=>set(!top.classList.contains('open'));
-  top.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('open')){set(false);b.focus()}});
+  mms.forEach(m=>{const t=m.querySelector('.mm-b');t.onclick=()=>{const o=!m.classList.contains('open');shut();m.classList.toggle('open',o);t.setAttribute('aria-expanded',o)};
+    m.addEventListener('mouseleave',()=>top.classList.remove('mm-off'))});
+  top.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{set(false);if(a.closest('.panel')){top.classList.add('mm-off');a.blur()}}));
+  addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(top.classList.contains('open')){set(false);b.focus()}else{shut();top.classList.add('mm-off');document.activeElement?.blur()}});
+  document.addEventListener('click',e=>{if(!top.contains(e.target))shut()});
   matchMedia('(min-width:961px)').addEventListener('change',e=>e.matches&&set(false));
 });
 
-// Parallax: hero background and the shop photo drift slower than the page.
-// ponytail: offset is clamped to 7% of the box, inside the 8% bleed, so image edges never show.
-const par=[...document.querySelectorAll('[data-par]')];
-if(!calm&&par.length){
-  let t=0;const run=()=>{t=0;par.forEach(el=>{const r=el.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const y=((r.top+r.height/2)-innerHeight/2)*-(+el.dataset.par),m=r.height*.07;el.style.transform=`translate3d(0,${Math.max(-m,Math.min(m,y))}px,0)`})};
-  addEventListener('scroll',()=>t||(t=requestAnimationFrame(run)),{passive:true});run();
+// Parallax on every page: hero backgrounds, the shop photo, and content images (framed so edges never show).
+// ponytail: offset is clamped inside each image's bleed (8% for backgrounds, scale 1.14 for framed images).
+document.querySelectorAll('.sv .cols img,.split img,.ind-ph img').forEach(img=>{
+  const w=document.createElement('div');w.className='pxw';img.before(w);w.append(img);
+  if(img.hasAttribute('data-rv')){img.removeAttribute('data-rv');w.setAttribute('data-rv','')}
+  img.dataset.par='.08';img.dataset.s='1.14';
+});
+document.querySelectorAll('.svc img').forEach(img=>{img.dataset.par='.06';img.dataset.s='1.16'}); // cards already clip their photo
+const par=[...document.querySelectorAll('[data-par]')],heroTx=document.querySelector('.hero .wrap');
+if(!calm){
+  let t=0;const run=()=>{t=0;
+    par.forEach(el=>{const r=el.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      const s=+(el.dataset.s||1),m=s>1?r.height*(s-1)/2*.9:r.height*.07,y=((r.top+r.height/2)-innerHeight/2)*-(+el.dataset.par);
+      el.style.transform=`translate3d(0,${Math.max(-m,Math.min(m,y)).toFixed(1)}px,0)${s>1?` scale(${s})`:''}`});
+    // hero text drifts up and fades a little as the page scrolls away from it
+    if(heroTx){const h=heroTx.parentNode.offsetHeight,y=Math.min(scrollY,h);heroTx.style.transform=`translate3d(0,${(y*-.12).toFixed(1)}px,0)`;heroTx.style.opacity=(1-y/h*.6).toFixed(3)}
+  };
+  addEventListener('scroll',()=>t||(t=requestAnimationFrame(run)),{passive:true});addEventListener('resize',run);run();
 }
+
+// Maps: hover, focus or tap an office and the map fades to it. Each office's map loads once, then is reused.
+document.querySelectorAll('.where').forEach(w=>{
+  const map=w.querySelector('.map'),offices=[...w.querySelectorAll('.office')],cache={};
+  const first=map.querySelector('iframe');cache[offices[0].dataset.q]=first;first.dataset.ok=1;
+  let timer;
+  const show=li=>{
+    offices.forEach(o=>o.classList.toggle('on',o===li));
+    const q=li.dataset.q;let f=cache[q];
+    const reveal=()=>map.querySelectorAll('iframe').forEach(x=>x.classList.toggle('on',x===f));
+    if(!f){f=cache[q]=document.createElement('iframe');f.title='Map: '+li.querySelector('b').textContent;f.referrerPolicy='no-referrer-when-downgrade';
+      f.src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=14&output=embed';f.onload=()=>setTimeout(()=>{f.dataset.ok=1;if(li.classList.contains('on'))reveal()},500);map.append(f)}
+    else if(f.dataset.ok)reveal();
+  };
+  offices.forEach(li=>{
+    li.addEventListener('mouseenter',()=>{clearTimeout(timer);timer=setTimeout(()=>show(li),120)});
+    li.addEventListener('mouseleave',()=>clearTimeout(timer));
+    const p=li.querySelector('.pick');p.addEventListener('focus',()=>show(li));p.addEventListener('click',()=>show(li));
+  });
+  const pickHash=()=>{const li=offices.find(o=>'#'+o.id===location.hash);if(li){show(li);li.scrollIntoView({block:'center'})}};
+  addEventListener('hashchange',pickHash);pickHash();
+});
 
 const io=(fn,opt)=>'IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(fn),opt):null;
 
@@ -31,7 +70,7 @@ document.querySelectorAll('.verbs').forEach(v=>{
 if(!calm){
   const o=io(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);e.target.classList.add('in')},{rootMargin:'0px 0px -8% 0px'});
   if(o)document.querySelectorAll('[data-rv]').forEach(g=>{
-    const items=g.matches('ul,ol,.svc,.locs,.safe')?[...g.children]:[g];
+    const items=g.matches('ul,ol,.svc,.safe')?[...g.children]:[g];
     items.forEach((k,i)=>{k.classList.add('rv');k.style.setProperty('--d',(i%4)*80+'ms');o.observe(k)});
   });
 }
