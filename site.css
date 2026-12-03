@@ -459,3 +459,9 @@ footer{position:relative;isolation:isolate;overflow:hidden}
 .where .osm{position:absolute;right:8px;bottom:6px;z-index:1;font-size:.68rem;color:var(--ink);background:rgba(255,255,255,.8);padding:1px 6px}
 .where .map.is-live .mpin,.where .map.is-live .live,.where .map.is-live .osm{display:none}
 .where .map iframe{z-index:3}
+/* Titles fill in word by word (site.js adds .tw only when motion is allowed) */
+.tw{-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px currentColor;transition:-webkit-text-fill-color .55s var(--ease)}
+.tw.lit{-webkit-text-fill-color:currentColor}
+@media (max-width:600px){.tw{-webkit-text-stroke-width:1px}}
+/* Text under titles brightens with scroll */
+.rw{transition:opacity .25s linear}
