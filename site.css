@@ -416,3 +416,10 @@ footer .base{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,
 .cpin svg{width:100%;height:100%;fill:var(--ink);stroke-width:2}
 .pcard .osm{position:absolute;top:8px;right:10px;font-size:.62rem;color:rgba(255,255,255,.75);opacity:0;transition:opacity .3s}
 .pcard.pinned .cpin,.pcard.pinned .osm{opacity:1;transform:none}
+/* Industries mega menu: blueprint panel with the hovered industry's icon */
+.ipanel{position:absolute;inset:0;z-index:-1;background:var(--blue);opacity:0;transition:opacity .5s var(--ease)}
+.ipanel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+.ipanel i{position:absolute;left:50%;top:42%;width:92px;height:92px;margin:-46px 0 0 -46px;color:#fff;opacity:0;transform:scale(.85);transition:opacity .4s,transform .5s var(--ease)}
+.ipanel i.on{opacity:1;transform:none}
+.ipanel svg{width:100%;height:100%}
+.pcard.pinned .ipanel{opacity:1}

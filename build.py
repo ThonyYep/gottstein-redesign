@@ -2,7 +2,7 @@
 # ponytail: plain string templates; swap for a real static-site tool only if the page count grows a lot.
 import re, pathlib
 from urllib.parse import quote
-from icons import CALL, PIN, NAV
+from icons import CALL, PIN, NAV, IND
 
 SERVICES = [
     ("contracting", "Contracting & design-build", "Facilities, equipment and systems, turnkey."),
@@ -40,10 +40,11 @@ def header(cur):
     pics = "".join(f'<img src="img/{SVC_IMG[i]}" alt="" loading="lazy" data-sw="{i}">' for i, n, d in SERVICES)
     svc = (f'<div><p class="plabel mono">Services</p><ul class="plist c3">{svc}</ul></div>'
            f'<a class="pcard sw" data-suf=" · Service" href="tel:+15704547162"><img class="on" src="img/fab-11.jpg" alt="" loading="lazy">{pics}<span class="mono">24/7 emergency repair</span><b>Line down? Call 570-454-7162</b></a>')
-    ind = "".join(f'<li><a href="index.html#industries"><b>{n}</b></a></li>' for n in INDUSTRIES)
+    ind = "".join(f'<li><a href="index.html#industries" data-sw="{n}" data-lab="Industry we serve"><b>{n}</b></a></li>' for n in INDUSTRIES)
+    icons = "".join(f'<i data-sw="{n}">{IND[n]}</i>' for n in INDUSTRIES)
     ind = (f'<div><p class="plabel mono">Industries we serve</p><ul class="plist c3 tight">{ind}</ul>'
            '<p class="plabel mono" style="margin-top:22px">Selected work</p><ul class="plist c3"><li><a href="index.html#industries"><b>High-speed bread baking line</b><small>Inside a running bakery</small></a></li><li><a href="index.html#industries"><b>Wastewater treatment facility</b><small>For a food processing plant</small></a></li><li><a href="index.html#industries"><b>Packaging line integration</b><small>For a foodservice supplier</small></a></li></ul></div>'
-           '<a class="pcard" href="index.html#industries"><img src="img/conveyor-8.jpg" alt="" loading="lazy"><span class="mono">Food &amp; beverage</span><b>Specialists in food plants</b></a>')
+           f'<a class="pcard sw" href="index.html#industries"><img class="on" src="img/conveyor-8.jpg" alt="" loading="lazy"><span class="ipanel">{icons}</span><span class="mono">Food &amp; beverage</span><b>Specialists in food plants</b></a>')
     loc = "".join(f'<li><a href="locations.html#{i}" data-sw="{i}"><span class="n">{r}</span><b>{c}</b><small>{p}</small></a></li>' for i, r, c, a, q, p in OFFICES)
     maps = "".join(f'<img src="img/map-{i}.webp" alt="" loading="lazy" data-sw="{i}">' for i, *_ in OFFICES)
     loc = (f'<div><p class="plabel mono">Five regions, six offices</p><ul class="plist c3">{loc}</ul></div>'
