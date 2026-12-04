@@ -52,6 +52,7 @@ p{margin:0 0 1em}
 .links>a,.mm-t{font-weight:600;font-size:.92rem;text-decoration:none;padding:10px 12px;border-radius:2px;position:relative}
 .links>a::after,.mm-t::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .links>a:hover::after,.links>a[aria-current]::after,.mm-t[aria-current]::after,.mm:hover .mm-t::after{transform:scaleX(1)}
+@media (min-width:961px){.mm-t{padding-right:3px}.mm-t::after{right:3px}}
 .btn{display:inline-flex;align-items:center;gap:10px;font:700 .92rem/1 var(--wide);font-stretch:112%;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:16px 22px;border:2px solid currentColor;border-radius:2px;transition:background .25s,color .25s,transform .25s var(--ease)}
 .btn:hover{transform:translateY(-2px)}
 .btn.y{background:var(--hivis);border-color:var(--hivis);color:var(--ink)}
@@ -331,7 +332,7 @@ footer .base{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,
 
 /* Mega menus: hover or keyboard focus on desktop, tap the chevron on mobile */
 .mm{display:flex;align-items:center;align-self:stretch}
-.mm-b{display:grid;place-items:center;width:24px;height:24px;margin-left:-9px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.mm-b{display:grid;place-items:center;width:24px;height:24px;margin-left:0;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .mm-b svg{width:14px;height:14px;transition:transform .3s var(--ease)}
 .panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 40px 60px -40px rgba(10,21,32,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .3s var(--ease),visibility 0s .3s}
 @media (min-width:961px){
